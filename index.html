@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore state-level IC3 cybercrime complaints, rates, and reported losses from 2016 through 2024.">
+  <title>IC3 Cybercrime Atlas</title>
+  <link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://js.arcgis.com/4.33/"></script>
+</head>
+<body>
+  <a class="skip-link" href="#viewDiv">Skip to map</a>
+  <header class="app-header">
+    <div class="brand-lockup">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <p class="eyebrow">Internet Crime Complaint Center, 2016–2024</p>
+        <h1>IC3 Cybercrime Atlas</h1>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="aboutButton" class="about-button" type="button">About the data</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="insights-panel" aria-label="Map controls and national summary">
+      <section>
+        <p class="section-label">Explore the evidence</p>
+        <label for="categorySelect">Complaint category</label>
+        <div class="select-wrap">
+          <select id="categorySelect">
+            <option>All Core 8</option>
+            <option>Confidence/Romance</option>
+            <option>Advanced Fee</option>
+            <option>Credit Card/Check Fraud</option>
+            <option>Identity Theft</option>
+            <option>Government Impersonation</option>
+            <option>Personal Data Breach</option>
+            <option>Data Breach</option>
+            <option>BEC</option>
+          </select>
+        </div>
+        <p class="control-hint">Move the time slider to compare annual patterns. Select a state to view its values and nine-year trend.</p>
+      </section>
+
+      <section class="year-block" aria-live="polite">
+        <span class="section-label">Selected year</span>
+        <strong id="selectedYear">2024</strong>
+      </section>
+
+      <section class="kpi-grid" aria-label="National statistics">
+        <article><span>Complaints</span><strong id="complaintsKpi">—</strong></article>
+        <article><span>Reported loss</span><strong id="lossKpi">—</strong></article>
+        <article class="wide"><span>Highest rate</span><strong id="topStateKpi">—</strong><small id="topStateDetail"></small></article>
+      </section>
+
+      <section class="ranking-section">
+        <div class="ranking-heading">
+          <span class="section-label">Highest complaint rates</span>
+          <span id="rankingUnit">per 100,000</span>
+        </div>
+        <div id="rankingChart" class="ranking-chart" aria-label="Five states with the highest complaint rates"></div>
+      </section>
+
+      <section class="trend-section" aria-labelledby="trendHeading">
+        <div class="trend-heading">
+          <span class="section-label">State time trend</span>
+          <strong id="trendHeading">Select a state</strong>
+          <small id="trendContext">Click a state on the map or in the table.</small>
+        </div>
+        <div class="trend-metrics" role="group" aria-label="Trend metric">
+          <button class="trend-metric is-active" type="button" data-trend-metric="rate" aria-pressed="true">Rate</button>
+          <button class="trend-metric" type="button" data-trend-metric="complaints" aria-pressed="false">Complaints</button>
+          <button class="trend-metric" type="button" data-trend-metric="loss" aria-pressed="false">Loss</button>
+        </div>
+        <div id="trendChart" class="trend-chart" aria-live="polite">
+          <p class="trend-empty">The chart will show 2016–2024 values for the selected state and complaint category.</p>
+        </div>
+      </section>
+
+      <section class="method-note">
+        <span class="section-label">How to read the map</span>
+        <p>State fill color shows complaints per 100,000 residents using the same class breaks and palettes as the Midterm maps. Reported losses are nominal dollars unless otherwise labeled.</p>
+      </section>
+    </aside>
+
+    <section class="map-stage" aria-label="Interactive cybercrime map">
+      <div id="viewDiv"></div>
+      <div id="timeSlider"></div>
+      <div id="tablePanel" class="table-panel" hidden>
+        <div class="table-heading">
+          <div><span class="section-label">State records</span><strong id="tableTitle">All Core 8, 2024</strong></div>
+          <button id="closeTable" type="button" aria-label="Close state table">Close</button>
+        </div>
+        <div id="tableDiv"></div>
+      </div>
+      <button id="tableToggle" class="table-toggle" type="button">Open state table</button>
+    </section>
+  </main>
+
+  <dialog id="aboutDialog">
+    <button id="closeAbout" class="dialog-close" type="button" aria-label="Close about dialog">Close</button>
+    <p class="eyebrow">Data and methodology</p>
+    <h2>Eight cybercrime categories, mapped consistently</h2>
+    <p>The application summarizes state-level complaints and reported losses for eight recurring IC3 complaint categories from 2016 through 2024. State populations are used to calculate rates per 100,000 residents, making comparisons more meaningful than raw counts alone.</p>
+    <p>The dataset was prepared specifically for this project from IC3 annual reporting and Census population estimates. State boundaries and choropleth class breaks reuse the published Midterm map design.</p>
+    <p>Selecting a state links the map and table to an interactive trend chart for rates, complaint counts, and reported losses from 2016 through 2024.</p>
+    <p class="source-line">Sources: FBI Internet Crime Complaint Center annual reports; U.S. Census Bureau annual population estimates; CPI-U values used in the source workflow for inflation-adjusted all-category losses.</p>
+  </dialog>
+
+  <noscript>This application requires JavaScript.</noscript>
+  <script src="data/data-inline.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

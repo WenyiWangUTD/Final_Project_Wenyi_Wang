@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IC3 Cybercrime Atlas — Project Slides</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--ink:#f7f8fb;--muted:#a9b1c3;--panel:#111827;--cyan:#3bd4c5;--line:rgba(255,255,255,.14)}
+    *{box-sizing:border-box}html,body{height:100%;margin:0}body{display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;background:#060a12;color:var(--ink);font-family:"DM Sans",sans-serif}
+    header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 1.1rem;background:#0d131f;border-color:var(--line)}header{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line)}
+    h1{margin:0;font-size:1rem}a,button{color:var(--ink)}a{text-decoration:none;color:var(--muted)}a:hover{color:var(--ink)}
+    main{display:grid;place-items:center;min-height:0;padding:1rem}.slide-frame{position:relative;max-width:100%;max-height:100%;aspect-ratio:16/9;box-shadow:0 22px 70px rgba(0,0,0,.55)}
+    .slide-frame img{display:block;width:100%;height:100%;object-fit:contain;background:#0b101a}
+    .controls{display:flex;align-items:center;gap:.7rem}button{padding:.55rem .8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--panel);cursor:pointer}button:disabled{opacity:.35;cursor:not-allowed}
+    #counter{min-width:5rem;text-align:center;color:var(--muted);font-size:.86rem}.hint{color:var(--muted);font-size:.8rem}.progress{position:fixed;left:0;bottom:0;height:3px;background:var(--cyan);transition:width .2s ease}
+    @media(max-width:650px){header .links{display:none}.hint{display:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>IC3 Cybercrime Atlas</h1>
+    <nav class="links" aria-label="Project links"><a href="index.html">Web app</a>&nbsp;&nbsp;<a href="final-project-demo.mp4">Demo video</a></nav>
+  </header>
+  <main>
+    <figure class="slide-frame" aria-live="polite"><img id="slideImage" src="slides/slide-1.png" alt="Slide 1: IC3 Cybercrime Atlas title"></figure>
+  </main>
+  <footer>
+    <span class="hint">Use the arrow keys or controls</span>
+    <div class="controls"><button id="previous" type="button">Previous</button><span id="counter">1 of 8</span><button id="next" type="button">Next</button></div>
+  </footer>
+  <div id="progress" class="progress" aria-hidden="true"></div>
+  <script>
+    const titles = [
+      "IC3 Cybercrime Atlas title",
+      "Project objective and potential users",
+      "Dataset coverage and prepared measures",
+      "2016 and 2024 complaints and reported losses",
+      "Client-side application architecture",
+      "Programmed ArcGIS tools",
+      "Four-step map workflow",
+      "Graduate final-project requirement check"
+    ];
+    let current = 0;
+    const image = document.getElementById("slideImage");
+    const counter = document.getElementById("counter");
+    const previous = document.getElementById("previous");
+    const next = document.getElementById("next");
+    const progress = document.getElementById("progress");
+    function show(index){
+      current = Math.max(0, Math.min(titles.length - 1, index));
+      image.src = `slides/slide-${current + 1}.png`;
+      image.alt = `Slide ${current + 1}: ${titles[current]}`;
+      counter.textContent = `${current + 1} of ${titles.length}`;
+      previous.disabled = current === 0;
+      next.disabled = current === titles.length - 1;
+      progress.style.width = `${(current + 1) / titles.length * 100}%`;
+      history.replaceState(null, "", `#${current + 1}`);
+    }
+    previous.addEventListener("click", () => show(current - 1));
+    next.addEventListener("click", () => show(current + 1));
+    document.addEventListener("keydown", event => {
+      if (["ArrowRight","PageDown"," "].includes(event.key)) show(current + 1);
+      if (["ArrowLeft","PageUp"].includes(event.key)) show(current - 1);
+    });
+    const initial = Number(location.hash.slice(1)) - 1;
+    show(Number.isFinite(initial) ? initial : 0);
+  </script>
+</body>
+</html>
